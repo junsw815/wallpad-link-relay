@@ -8,7 +8,7 @@ export const byteLength = value => encoder.encode(value).byteLength;
 
 // Remote control is deliberately allowlisted; credentials and firmware management
 // are never exported by this initial relay protocol.
-const layoutPaths=['/layout-phone','/layout-tablet','/layout-computer'];
+const layoutPaths=['/layout-phone','/layout-tablet','/layout-computer',...Array.from({length:8},(_,i)=>'/layout-device'+(i+1))];
 const readPaths = new Set([...layoutPaths,'/device-role', '/doorbell-peer', '/ui-settings', '/automations', '/wallpad-timers', '/poll-settings', '/room-layout', '/device-health']);
 const writePaths = new Set([...layoutPaths,'/doorbell-action', '/doorbell-automation', '/peer/doorbell-action', '/peer/doorbell-automation', '/doorbell-peer', '/ui-settings', '/automations', '/wallpad-timers', '/poll-settings', '/room-layout']);
 const entity = /^\/(?:light|climate|fan|valve|switch|select|button|number)\/[^/?#]{1,100}\/(?:turn_on|turn_off|toggle|set|press|open|close|stop)$/;

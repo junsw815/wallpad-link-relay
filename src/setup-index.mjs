@@ -119,7 +119,7 @@ f.onsubmit=async e=>{e.preventDefault();const d=new FormData(f),username=d.get('
  if(p==='/relay/status'&&method==='GET')return room(env).fetch(internal('/status'));
  if(method==='GET'||method==='POST'){
   if(method==='POST'&&!sameOrigin(req))return new Response('',{status:403,headers:safe});
-  let data='';if(method==='POST'){const b=await body(req,p==='/ui-settings'||p==='/automations'||/^\/layout-(phone|tablet|computer)$/.test(p)?12000:1024);if(!b)return new Response('',{status:400,headers:safe});data=b.toString();}
+  let data='';if(method==='POST'){const b=await body(req,p==='/ui-settings'||p==='/automations'||/^\/layout-(phone|tablet|computer|device[1-8])$/.test(p)?12000:1024);if(!b)return new Response('',{status:400,headers:safe});data=b.toString();}
   if(!validateRequest(method,p,data))return new Response('',{status:404,headers:safe});
   const header=req.headers.get('X-Kocom-Request');if(header&&!/^[a-z-]{1,40}$/.test(header))return new Response('',{status:400,headers:safe});
   return room(env).fetch(internal('/rpc','POST',JSON.stringify({method,path:p,body:data,headers:header?{'X-Kocom-Request':header}:{}})));

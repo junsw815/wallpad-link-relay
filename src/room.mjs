@@ -254,7 +254,7 @@ export class RelayRoom {
       if(!await this.epochReady())return new Response('Authentication synchronization pending',{status:503});
       const peerPath=input.path==='/peer/doorbell-action'||input.path==='/peer/doorbell-automation';
       const dev=peerPath?this.doorbell():(this.device()||this.doorbell());if(!dev)return new Response('Device offline',{status:503});
-      if(input.path==='/ui-settings'||input.path==='/automations'||/^\/layout-(phone|tablet|computer)$/.test(input.path)){
+      if(input.path==='/ui-settings'||input.path==='/automations'||/^\/layout-(phone|tablet|computer|device[1-8])$/.test(input.path)){
         const kind=input.path.startsWith('/layout-')?input.path.slice(1):input.path==='/automations'?'automations':'settings';
         return input.method==='POST'?this.uploadSettings(dev,input.body||'',kind):this.downloadSettings(dev,kind);
       }
